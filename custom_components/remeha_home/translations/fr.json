@@ -157,6 +157,54 @@
                     "description": "Durée pendant laquelle la température est maintenue, de 1 minute à 7 jours."
                 }
             }
+        },
+        "get_schedule": {
+            "name": "Lire le programme horaire",
+            "description": "Lire les points de commutation d'un programme de chauffage de la zone depuis Remeha Home. Lecture seule.",
+            "fields": {
+                "program": {
+                    "name": "Programme",
+                    "description": "Programme horaire 1, 2 ou 3. Sans lui, le programme actif."
+                }
+            }
+        },
+        "set_schedule": {
+            "name": "Définir le programme horaire",
+            "description": "Remplacer un programme de chauffage de la zone par les points donnés (6 par jour au maximum) et renvoyer le programme relu depuis Remeha Home.",
+            "fields": {
+                "program": {
+                    "name": "Programme",
+                    "description": "Programme horaire 1, 2 ou 3 à remplacer."
+                },
+                "switch_points": {
+                    "name": "Points de commutation",
+                    "description": "Liste des points de commutation comme dans l'API : jour (0 est dimanche), heure HH:MM et pour le chauffage l'activité 1-5 (customValue en option), pour l'eau chaude comfortActive. Remplace tout le programme."
+                }
+            }
+        },
+        "get_hot_water_schedule": {
+            "name": "Lire le programme d'eau chaude",
+            "description": "Lire les points de commutation d'un programme d'eau chaude depuis Remeha Home. Lecture seule.",
+            "fields": {
+                "program": {
+                    "name": "Programme",
+                    "description": "Programme horaire 1, 2 ou 3. Sans lui, le programme actif."
+                }
+            }
+        },
+        "set_hot_water_schedule": {
+            "name": "Définir le programme d'eau chaude",
+            "description": "Remplacer un programme d'eau chaude par les points donnés (6 par jour au maximum) et renvoyer le programme relu depuis Remeha Home.",
+            "fields": {
+                "program": {
+                    "name": "Programme",
+                    "description": "Programme horaire 1, 2 ou 3. Sans lui, le programme actif."
+                },
+                "switch_points": {
+                    "name": "Points de commutation",
+                    "description": "Liste des points de commutation comme dans l'API : jour (0 est dimanche), heure HH:MM et pour le chauffage l'activité 1-5 (customValue en option), pour l'eau chaude comfortActive. Remplace tout le programme."
+                }
+            }
         }
     }
 }

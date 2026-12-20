@@ -157,6 +157,54 @@
                     "description": "Jak długo utrzymywać temperaturę, od 1 minuty do 7 dni."
                 }
             }
+        },
+        "get_schedule": {
+            "name": "Pobierz program czasowy",
+            "description": "Odczytaj z Remeha Home punkty przełączenia programu ogrzewania strefy. Tylko odczyt.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Program czasowy 1, 2 lub 3. Bez niego — aktywny program."
+                }
+            }
+        },
+        "set_schedule": {
+            "name": "Ustaw program czasowy",
+            "description": "Zastąp program ogrzewania strefy podanymi punktami przełączenia (maks. 6 na dzień) i zwróć program odczytany z powrotem z Remeha Home.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Program czasowy 1, 2 lub 3 do zastąpienia."
+                },
+                "switch_points": {
+                    "name": "Punkty przełączenia",
+                    "description": "Lista punktów przełączenia jak w API: dzień (0 to niedziela), godzina GG:MM, a dla ogrzewania aktywność 1–5 (opcjonalnie customValue), dla ciepłej wody comfortActive. Zastępuje cały program."
+                }
+            }
+        },
+        "get_hot_water_schedule": {
+            "name": "Pobierz program ciepłej wody",
+            "description": "Odczytaj z Remeha Home punkty przełączenia programu ciepłej wody. Tylko odczyt.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Program czasowy 1, 2 lub 3. Bez niego — aktywny program."
+                }
+            }
+        },
+        "set_hot_water_schedule": {
+            "name": "Ustaw program ciepłej wody",
+            "description": "Zastąp program ciepłej wody podanymi punktami przełączenia (maks. 6 na dzień) i zwróć program odczytany z powrotem z Remeha Home.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Program czasowy 1, 2 lub 3. Bez niego — aktywny program."
+                },
+                "switch_points": {
+                    "name": "Punkty przełączenia",
+                    "description": "Lista punktów przełączenia jak w API: dzień (0 to niedziela), godzina GG:MM, a dla ogrzewania aktywność 1–5 (opcjonalnie customValue), dla ciepłej wody comfortActive. Zastępuje cały program."
+                }
+            }
         }
     }
 }

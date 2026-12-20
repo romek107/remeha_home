@@ -21,6 +21,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 import homeassistant.util.dt as dt_util
 
+from .time_program import async_register_hot_water_schedule_services
 from .api import RemehaHomeAPI
 from .const import DOMAIN
 from .coordinator import RemehaHomeUpdateCoordinator
@@ -62,6 +63,8 @@ async def async_setup_entry(
     """Set up DHW water heater entities from a config entry."""
     api = hass.data[DOMAIN][entry.entry_id]["api"]
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
+
+    async_register_hot_water_schedule_services()
 
     entities = []
     for appliance in coordinator.data["appliances"]:

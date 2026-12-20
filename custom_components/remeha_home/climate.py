@@ -34,6 +34,7 @@ from .const import (
     PRESET_MODE_TO_PRESET_INDEX,
 )
 from .coordinator import RemehaHomeUpdateCoordinator
+from .time_program import async_register_heating_schedule_services
 from .util import remeha_utc_time
 
 _LOGGER = logging.getLogger(__name__)
@@ -128,6 +129,7 @@ async def async_setup_entry(
         },
         "async_set_temporary_override",
     )
+    async_register_heating_schedule_services()
 
     entities = []
     for appliance in coordinator.data["appliances"]:

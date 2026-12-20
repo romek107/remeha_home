@@ -157,6 +157,54 @@
                     "description": "Hoe lang de temperatuur wordt aangehouden, van 1 minuut tot 7 dagen."
                 }
             }
+        },
+        "get_schedule": {
+            "name": "Klokprogramma ophalen",
+            "description": "Lees de schakelpunten van een verwarmingsklokprogramma van de zone uit Remeha Home. Alleen lezen.",
+            "fields": {
+                "program": {
+                    "name": "Programma",
+                    "description": "Klokprogramma 1, 2 of 3. Zonder: het actieve programma."
+                }
+            }
+        },
+        "set_schedule": {
+            "name": "Klokprogramma instellen",
+            "description": "Vervang een verwarmingsklokprogramma van de zone door de gegeven schakelpunten (maximaal 6 per dag) en geef het programma terug zoals Remeha Home het teruggeeft.",
+            "fields": {
+                "program": {
+                    "name": "Programma",
+                    "description": "Klokprogramma 1, 2 of 3 om te vervangen."
+                },
+                "switch_points": {
+                    "name": "Schakelpunten",
+                    "description": "Lijst met schakelpunten zoals de API ze heeft: dag (0 is zondag), tijd UU:MM en voor verwarming de activiteit 1-5 (optioneel customValue), voor warm water comfortActive. Vervangt het hele programma."
+                }
+            }
+        },
+        "get_hot_water_schedule": {
+            "name": "Warmwaterklokprogramma ophalen",
+            "description": "Lees de schakelpunten van een warmwaterklokprogramma uit Remeha Home. Alleen lezen.",
+            "fields": {
+                "program": {
+                    "name": "Programma",
+                    "description": "Klokprogramma 1, 2 of 3. Zonder: het actieve programma."
+                }
+            }
+        },
+        "set_hot_water_schedule": {
+            "name": "Warmwaterklokprogramma instellen",
+            "description": "Vervang een warmwaterklokprogramma door de gegeven schakelpunten (maximaal 6 per dag) en geef het programma terug zoals Remeha Home het teruggeeft.",
+            "fields": {
+                "program": {
+                    "name": "Programma",
+                    "description": "Klokprogramma 1, 2 of 3. Zonder: het actieve programma."
+                },
+                "switch_points": {
+                    "name": "Schakelpunten",
+                    "description": "Lijst met schakelpunten zoals de API ze heeft: dag (0 is zondag), tijd UU:MM en voor verwarming de activiteit 1-5 (optioneel customValue), voor warm water comfortActive. Vervangt het hele programma."
+                }
+            }
         }
     }
 }

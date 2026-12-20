@@ -157,6 +157,54 @@
                     "description": "How long to hold the temperature, from 1 minute up to 7 days."
                 }
             }
+        },
+        "get_schedule": {
+            "name": "Get clock program",
+            "description": "Read the switching points of a heating clock program of the zone from Remeha Home. Read-only.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Clock program 1, 2 or 3. Without it, the active program."
+                }
+            }
+        },
+        "set_schedule": {
+            "name": "Set clock program",
+            "description": "Replace a heating clock program of the zone with the given switching points (at most 6 per day) and return the program as read back from Remeha Home.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Clock program 1, 2 or 3 to replace."
+                },
+                "switch_points": {
+                    "name": "Switching points",
+                    "description": "List of switching points as the API has them: day (0 is Sunday), time HH:MM and for heating the activity 1-5 (optionally customValue), for hot water comfortActive. Replaces the whole program."
+                }
+            }
+        },
+        "get_hot_water_schedule": {
+            "name": "Get hot water clock program",
+            "description": "Read the switching points of a hot water clock program from Remeha Home. Read-only.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Clock program 1, 2 or 3. Without it, the active program."
+                }
+            }
+        },
+        "set_hot_water_schedule": {
+            "name": "Set hot water clock program",
+            "description": "Replace a hot water clock program with the given switching points (at most 6 per day) and return the program as read back from Remeha Home.",
+            "fields": {
+                "program": {
+                    "name": "Program",
+                    "description": "Clock program 1, 2 or 3. Without it, the active program."
+                },
+                "switch_points": {
+                    "name": "Switching points",
+                    "description": "List of switching points as the API has them: day (0 is Sunday), time HH:MM and for heating the activity 1-5 (optionally customValue), for hot water comfortActive. Replaces the whole program."
+                }
+            }
         }
     }
 }

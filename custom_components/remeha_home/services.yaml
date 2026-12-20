@@ -59,3 +59,70 @@ set_temporary_override:
       example: "01:30:00"
       selector:
         duration:
+
+get_schedule:
+  target:
+    entity:
+      integration: remeha_home
+      domain: climate
+  fields:
+    program:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 3
+          mode: box
+
+set_schedule:
+  target:
+    entity:
+      integration: remeha_home
+      domain: climate
+  fields:
+    program:
+      required: true
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 3
+          mode: box
+    switch_points:
+      required: true
+      example: '[{"day": 1, "time": "06:30", "activity": 1}, {"day": 1, "time": "22:30", "activity": 2}]'
+      selector:
+        object:
+
+get_hot_water_schedule:
+  target:
+    entity:
+      integration: remeha_home
+      domain: water_heater
+  fields:
+    program:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 3
+          mode: box
+
+set_hot_water_schedule:
+  target:
+    entity:
+      integration: remeha_home
+      domain: water_heater
+  fields:
+    program:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 3
+          mode: box
+    switch_points:
+      required: true
+      example: '[{"day": 1, "time": "06:00", "comfortActive": true}, {"day": 1, "time": "22:00", "comfortActive": false}]'
+      selector:
+        object:
